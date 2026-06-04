@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hendra Kurniawan — Creative Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       CUSTOMIZE — WARNA & FONT
+    ======================================== */
+    :root {
+      --color-bg: #F8F9FF;
+      --color-text: #12183A;
+      --color-muted: #6B72A0;
+      --color-accent: #1F3DE0;
+      --color-border: #DDE1F7;
+      --color-card: #FFFFFF;
+      --color-orange: #F5C842;
+      --color-blue: #FF5C8A;
+      --color-yellow: #F5C842;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* LAYOUT */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 72px 0; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: 36px;
+    }
+    hr.divider { border: none; border-top: 1px solid var(--color-border); margin: 0; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--color-bg); border-bottom: 1px solid var(--color-border); padding: 18px 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-name { font-family: var(--font-display); font-size: 18px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--color-muted); letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--color-text); }
+
+    /* HERO */
+    .hero { padding: 96px 0 80px; }
+    .hero-eyebrow { font-size: 13px; font-weight: 500; color: var(--color-muted); letter-spacing: 0.06em; margin-bottom: 20px; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(40px, 7vw, 64px); line-height: 1.1; margin-bottom: 28px; }
+    .hero h1 em { font-style: italic; color: var(--color-accent); }
+    .hero-bio { font-size: 17px; color: var(--color-muted); max-width: 560px; line-height: 1.75; margin-bottom: 36px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { display: inline-block; padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 100px; font-size: 12px; font-weight: 500; color: var(--color-muted); letter-spacing: 0.04em; }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 40px;
+      padding: 44px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .exp-item:first-child { border-top: 1px solid var(--color-border); }
+    .exp-meta { padding-top: 3px; }
+    .exp-period { font-size: 12px; font-weight: 500; color: var(--color-muted); letter-spacing: 0.04em; }
+    .exp-company { font-size: 12px; color: var(--color-muted); margin-top: 4px; }
+    .exp-content h3 { font-family: var(--font-display); font-size: 21px; line-height: 1.25; margin-bottom: 10px; }
+    .exp-content > p { font-size: 15px; color: var(--color-muted); line-height: 1.75; margin-bottom: 16px; }
+    .exp-bullets { list-style: none; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .exp-bullets li { font-size: 15px; color: var(--color-muted); line-height: 1.65; padding-left: 16px; position: relative; }
+    .exp-bullets li::before { content: "→"; position: absolute; left: 0; color: var(--color-accent); font-size: 12px; top: 3px; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .exp-tag {
+      font-size: 11px; font-weight: 500; padding: 4px 10px;
+      background: var(--color-bg); border: 1px solid var(--color-border);
+      border-radius: 4px; color: var(--color-muted); letter-spacing: 0.03em;
+    }
+
+    /* ========================================
+       MEDIA — FOTO & VIDEO (selalu tampil)
+    ======================================== */
+    .exp-media { margin-top: 4px; }
+
+    /* Tab bar */
+    .media-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 14px;
+    }
+    .media-tab {
+      font-size: 12px; font-weight: 500;
+      padding: 7px 16px; cursor: pointer;
+      color: var(--color-muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+      letter-spacing: 0.04em;
+      background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .media-tab.active { color: var(--color-text); border-bottom-color: var(--color-accent); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Photo grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .photo-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--color-border);
+      cursor: pointer;
+    }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .photo-item:hover img { transform: scale(1.04); }
+    .photo-item .photo-del {
+      position: absolute; top: 4px; right: 4px;
+      background: rgba(0,0,0,0.55); color: white;
+      border: none; border-radius: 50%;
+      width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 13px; line-height: 1;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .photo-item:hover .photo-del { opacity: 1; }
+
+    /* Add photo cell */
+    .photo-add {
+      aspect-ratio: 1 / 1; border-radius: 6px;
+      border: 2px dashed var(--color-border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: pointer; font-size: 11px;
+      color: var(--color-muted); gap: 4px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .photo-add:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .photo-add svg { width: 20px; height: 20px; }
+    .upload-input { display: none; }
+
+    /* Video */
+    .video-list { display: flex; flex-direction: column; gap: 14px; }
+    .video-item { position: relative; }
+    .video-embed-wrapper {
+      position: relative; width: 100%; padding-bottom: 56.25%;
+      border-radius: 8px; overflow: hidden; background: #111;
+    }
+    .video-embed-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-local-wrapper { width: 100%; border-radius: 8px; overflow: hidden; background: #111; }
+    .video-local-wrapper video { width: 100%; max-height: 360px; display: block; }
+    .video-label { font-size: 12px; color: var(--color-muted); margin-top: 6px; }
+    .video-del {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(0,0,0,0.6); color: white;
+      border: none; border-radius: 50%;
+      width: 26px; height: 26px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 14px; z-index: 2;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .video-item:hover .video-del { opacity: 1; }
+
+    /* Add video form */
+    .video-add-form {
+      border: 2px dashed var(--color-border);
+      border-radius: 8px; padding: 18px;
+      transition: border-color 0.2s; margin-top: 6px;
+    }
+    .video-add-form:hover { border-color: var(--color-accent); }
+    .video-add-form p { font-size: 13px; color: var(--color-muted); margin-bottom: 10px; }
+    .video-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .video-url-input {
+      flex: 1; padding: 8px 12px;
+      border: 1px solid var(--color-border); border-radius: 4px;
+      font-size: 13px; font-family: var(--font-body);
+      background: var(--color-bg); color: var(--color-text); outline: none;
+    }
+    .video-url-input:focus { border-color: var(--color-accent); }
+    .video-url-input::placeholder { color: var(--color-border); }
+    .btn-small {
+      padding: 8px 14px; background: var(--color-accent); color: white;
+      border: none; border-radius: 4px; font-size: 12px; font-weight: 500;
+      cursor: pointer; font-family: var(--font-body); white-space: nowrap;
+    }
+    .upload-btn {
+      display: inline-block; padding: 7px 18px; background: var(--color-accent);
+      color: white; border-radius: 4px; font-size: 12px; font-weight: 500;
+      cursor: pointer; border: none;
+    }
+    .video-or { font-size: 12px; color: var(--color-muted); margin: 10px 0; text-align: center; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.88); z-index: 999;
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 6px; object-fit: contain; }
+    .lightbox-close {
+      position: fixed; top: 20px; right: 24px;
+      color: white; font-size: 28px; cursor: pointer; line-height: 1;
+      opacity: 0.7; transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.12); border: none; color: white; font-size: 22px;
+      width: 44px; height: 44px; border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+    .lightbox-nav.prev { left: 20px; }
+    .lightbox-nav.next { right: 20px; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .project-card {
+      background: var(--color-card); border: 1px solid var(--color-border);
+      border-radius: 8px; overflow: hidden; transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--color-accent); }
+    .project-thumb {
+      width: 100%; aspect-ratio: 16 / 9;
+      background: var(--color-border);
+      overflow: hidden; position: relative;
+    }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .project-card:hover .project-thumb img { transform: scale(1.03); }
+    .project-thumb-empty {
+      width: 100%; aspect-ratio: 16 / 9;
+      background: var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .project-thumb-empty:hover { background: var(--color-accent); }
+    .project-thumb-empty svg { width: 24px; height: 24px; color: var(--color-muted); transition: color 0.2s; }
+    .project-thumb-empty:hover svg { color: white; }
+
+    .project-body { padding: 20px 22px; }
+    .project-category { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px; }
+    .project-card h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.25; margin-bottom: 8px; }
+    .project-card p { font-size: 14px; color: var(--color-muted); line-height: 1.7; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .skill-group { padding: 28px 0; border-bottom: 1px solid var(--color-border); }
+    .skill-group:nth-child(odd) { padding-right: 32px; border-right: 1px solid var(--color-border); }
+    .skill-group:nth-child(even) { padding-left: 32px; }
+    .skill-group h4 { font-family: var(--font-display); font-size: 16px; margin-bottom: 12px; }
+    .skill-group ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .skill-group li { font-size: 14px; color: var(--color-muted); padding-left: 12px; position: relative; }
+    .skill-group li::before { content: "—"; position: absolute; left: 0; color: var(--color-accent); font-size: 12px; }
+
+    /* CONTACT */
+    .contact-block { background: var(--color-accent); color: #FFFFFF; border-radius: 12px; padding: 56px 48px; text-align: center; }
+    .contact-block h2 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-height: 1.2; margin-bottom: 14px; }
+    .contact-block p { font-size: 15px; opacity: 0.6; margin-bottom: 32px; line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 12px 28px; border-radius: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.8; }
+    .btn-primary { background: var(--color-accent); color: white; }
+    .btn-ghost { background: transparent; border: 2px solid rgba(255,255,255,0.5); color: #FFFFFF; font-weight: 600; }
+
+    /* FOOTER */
+    footer { padding: 32px 0; border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--color-muted); }
+
+    /* FADE-IN */
+    .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .exp-item { grid-template-columns: 1fr; gap: 8px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-group:nth-child(odd) { border-right: none; padding-right: 0; }
+      .skill-group:nth-child(even) { padding-left: 0; }
+      .contact-block { padding: 36px 24px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    
+    
+    /* ══════════════════════════════════════════════
+       STUDIO GHIBLI — SOFT WHITE + COBALT + GOLD
+    ══════════════════════════════════════════════ */
+
+    /* Google font: add Nunito for extra playfulness on headings */
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap');
+
+    /* Floating sparkle star shapes in background */
+    .bg-stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .star {
+      position: absolute;
+      opacity: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50%      { opacity: 1; transform: scale(1.2) rotate(20deg); }
+    }
+
+    /* Soft color blobs */
+    .bg-blob {
+      position: fixed; border-radius: 50%;
+      filter: blur(120px); pointer-events: none; z-index: 0;
+      animation: drift ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, -20px) scale(1.05); }
+    }
+    .blob-blue   { width:500px;height:500px;top:-100px;left:-80px;  background:rgba(31,61,224,0.03); animation-duration:12s; }
+    .blob-yellow { width:400px;height:400px;bottom:0; right:-60px;  background:rgba(245,200,66,0.03); animation-duration:16s;animation-delay:-5s; }
+    .blob-pink   { width:280px;height:280px;top:45%;  left:55%;     background:rgba(255,92,138,0.025);animation-duration:10s;animation-delay:-3s; }
+
+    /* Dot grid — hidden */
+    .bg-dotgrid { display: none; }
+
+    /* Make z-index work */
+    nav, .container, .marquee-strip, hr.divider { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav { border-bottom: 2.5px solid transparent;
+      border-image: linear-gradient(90deg, #1F3DE0, #F5C842, #FF5C8A, #1F3DE0) 1; }
+    .nav-name {
+      font-family: 'Nunito', var(--font-display);
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    .nav-name::after {
+      content: '✦';
+      color: #F5C842;
+      font-size: 10px;
+      margin-left: 4px;
+      vertical-align: super;
+      animation: spin-star 4s linear infinite;
+    }
+    @keyframes spin-star { to { transform: rotate(360deg); } }
+
+    /* ── HERO ── */
+    .hero h1 { font-family: 'Nunito', var(--font-display); font-weight: 900; letter-spacing: -0.02em; }
+    .hero h1 em {
+      color: #1F3DE0;
+      font-style: normal;
+      background: linear-gradient(135deg, #1F3DE0, #6B8FFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+    .hero-eyebrow { color: #F5C842; font-weight: 700; letter-spacing: 0.06em; }
+
+    /* Tags — colorful pill rotation */
+    .tag { border-radius:100px; font-weight:700; transition: transform 0.18s, box-shadow 0.18s; cursor:default; }
+    .tag:hover { transform: translateY(-3px) rotate(-2deg); box-shadow: 0 6px 18px rgba(31,61,224,0.15); }
+    .hero-tags .tag:nth-child(1) { background:#EEF1FF; border-color:#B0BDFF; color:#1F3DE0; }
+    .hero-tags .tag:nth-child(2) { background:#FFFAE6; border-color:#F5D87A; color:#8A6600; }
+    .hero-tags .tag:nth-child(3) { background:#FFF0F5; border-color:#FFAAC8; color:#CC2060; }
+    .hero-tags .tag:nth-child(4) { background:#EEF1FF; border-color:#B0BDFF; color:#1F3DE0; }
+    .hero-tags .tag:nth-child(5) { background:#FFFAE6; border-color:#F5D87A; color:#8A6600; }
+    .hero-tags .tag:nth-child(6) { background:#FFF0F5; border-color:#FFAAC8; color:#CC2060; }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #EEF1FF; color: #1F3DE0;
+      padding: 5px 16px; border-radius: 100px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.15em;
+      border: 1.5px solid #B0BDFF; margin-bottom: 36px;
+    }
+    .section-label::before { content: '✦'; font-size: 9px; color: #F5C842; }
+    .section-label::after  { display: none; }
+
+    /* ── EXP ITEMS ── */
+    .exp-item { border-radius: 12px; padding: 44px 20px; transition: background 0.2s; }
+    .exp-item:hover { background: rgba(31,61,224,0.025); }
+    .exp-item:nth-child(1) { border-left: 3px solid #1F3DE0; }
+    .exp-item:nth-child(2) { border-left: 3px solid #F5C842; }
+    .exp-item:nth-child(3) { border-left: 3px solid #FF5C8A; }
+    .exp-item:nth-child(4) { border-left: 3px solid #1F3DE0; }
+    .exp-item::before { display: none; }
+    .exp-content h3 { font-family: 'Nunito', var(--font-display); font-weight: 900; }
+
+    /* Exp tags */
+    .exp-tag { border-radius: 100px !important; font-weight: 700 !important; font-size: 11px !important; }
+    .exp-item:nth-child(1) .exp-tag { background:#EEF1FF !important; border-color:#B0BDFF !important; color:#1F3DE0 !important; }
+    .exp-item:nth-child(2) .exp-tag { background:#FFFAE6 !important; border-color:#F5D87A !important; color:#8A6600 !important; }
+    .exp-item:nth-child(3) .exp-tag { background:#FFF0F5 !important; border-color:#FFAAC8 !important; color:#CC2060 !important; }
+    .exp-item:nth-child(4) .exp-tag { background:#EEF1FF !important; border-color:#B0BDFF !important; color:#1F3DE0 !important; }
+
+    /* ── SKILLS ── */
+    .skill-group h4::before { content: '★ '; color: #F5C842; font-size: 13px; }
+    .skill-group h4::after  { content: ''; }
+    .skill-group:nth-child(2) h4::before { color: #1F3DE0; }
+    .skill-group:nth-child(3) h4::before { color: #FF5C8A; }
+    .skill-group:nth-child(4) h4::before { color: #F5C842; }
+
+    /* ── PROJECTS ── */
+    .project-card { border-radius: 14px !important; transition: transform 0.2s, box-shadow 0.2s; }
+    .project-card:hover { transform: translateY(-5px) rotate(0.5deg); box-shadow: 0 16px 40px rgba(31,61,224,0.12) !important; border-color: #B0BDFF !important; }
+    .project-card:nth-child(1) { border-top: 3px solid #1F3DE0; }
+    .project-card:nth-child(2) { border-top: 3px solid #F5C842; }
+    .project-card:nth-child(3) { border-top: 3px solid #FF5C8A; }
+    .project-card:nth-child(4) { border-top: 3px solid #1F3DE0; }
+    .project-card:nth-child(5) { border-top: 3px solid #F5C842; }
+    .project-category { color: #1F3DE0 !important; font-weight: 700 !important; }
+
+    /* ── MARQUEE ── */
+    .marquee-strip {
+      background: #1F3DE0 !important;
+      border: none !important; padding: 10px 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+    }
+    .marquee-inner {
+      display: inline-flex !important;
+      animation: marquee-scroll 28s linear infinite !important;
+    }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-inner span.word { color: #FFFFFF !important; font-weight: 500 !important; font-size: 12px !important; padding: 0 18px !important; }
+    .marquee-inner span.dot  { color: rgba(255,255,255,0.4) !important; font-size: 8px !important; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #F8F9FF; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#1F3DE0, #F5C842); border-radius: 4px; }
+
+    /* ── FOOTER ── */
+    footer { font-weight: 600; }
+
+    /* ── EXP BULLETS ── */
+    .exp-bullets li::before { color: #1F3DE0 !important; }
+
+    /* ═══════════════════════════════════════════
+       SOCIAL MEDIA FLOATING DOCK (hover popup)
+    ═══════════════════════════════════════════ */
+    .social-dock-trigger {
+      position: fixed;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      z-index: 200;
+      display: flex; flex-direction: column;
+      align-items: flex-start;
+    }
+    .social-tab {
+      background: #1F3DE0;
+      color: white;
+      padding: 10px 6px;
+      border-radius: 0 8px 8px 0;
+      writing-mode: vertical-rl;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: padding 0.2s, background 0.2s;
+      user-select: none;
+      box-shadow: 2px 2px 12px rgba(31,61,224,0.25);
+    }
+    .social-tab:hover { background: #F5C842; color: #12183A; padding-right: 10px; }
+
+    .social-panel {
+      position: fixed;
+      left: -220px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 199;
+      background: #FFFFFF;
+      border-radius: 0 16px 16px 0;
+      box-shadow: 4px 0 32px rgba(31,61,224,0.15);
+      padding: 28px 20px 28px 24px;
+      width: 210px;
+      border: 1.5px solid #DDE1F7;
+      border-left: none;
+      transition: left 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .social-panel.open { left: 0; }
+
+    .social-panel h4 {
+      font-family: 'Nunito', var(--font-display);
+      font-weight: 900; font-size: 13px;
+      color: #6B72A0; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    .social-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: 10px;
+      text-decoration: none; margin-bottom: 6px;
+      transition: background 0.15s, transform 0.15s;
+      border: 1.5px solid transparent;
+    }
+    .social-link:hover { transform: translateX(4px); }
+    .social-link.ig  { color: #C13584; }
+    .social-link.ig:hover  { background: #FFF0F9; border-color: #FFAAD4; }
+    .social-link.tt  { color: #12183A; }
+    .social-link.tt:hover  { background: #F0F0F0; border-color: #CCCCCC; }
+    .social-link.li  { color: #0A66C2; }
+    .social-link.li:hover  { background: #EEF5FF; border-color: #A8CCFF; }
+    .social-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .social-link.ig  .social-icon { background: #FFF0F9; }
+    .social-link.tt  .social-icon { background: #F0F0F0; }
+    .social-link.li  .social-icon { background: #EEF5FF; }
+    .social-name { font-weight: 700; font-size: 13px; }
+    .social-handle { font-size: 11px; opacity: 0.6; margin-top: 1px; }
+
+    /* ── CONTACT SOCIAL POPUP ── */
+    .social-popup-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 500;
+      align-items: center; justify-content: center;
+    }
+    .social-popup-overlay.open { display: flex; }
+    .social-popup {
+      background: #FFFFFF; border-radius: 16px;
+      padding: 36px 32px; width: 320px; max-width: 90vw;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+      position: relative;
+    }
+    .social-popup h3 {
+      font-family: 'Nunito', var(--font-display);
+      font-weight: 900; font-size: 18px; margin-bottom: 20px; color: #12183A;
+    }
+    .social-popup-close {
+      position: absolute; top: 16px; right: 18px;
+      background: none; border: none; font-size: 20px;
+      cursor: pointer; color: #6B72A0; line-height: 1;
+    }
+    .social-popup-close:hover { color: #12183A; }
+    .social-popup .social-link { margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      .social-dock-trigger, .social-panel { display: none; }
+    }
+    /* ══ CUSTOM CURSOR ══ */
+    * { cursor: none !important; }
+    #cursor-dot {
+      position: fixed; top: 0; left: 0;
+      width: 10px; height: 10px;
+      background: #1F3DE0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s, background 0.2s, width 0.2s, height 0.2s;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 2px solid rgba(31,61,224,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease-out, width 0.2s, height 0.2s, border-color 0.2s, border-radius 0.2s;
+    }
+    body.cursor-hover #cursor-dot {
+      width: 14px; height: 14px;
+      background: #F5C842;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    body.cursor-hover #cursor-ring {
+      width: 52px; height: 52px;
+      border-color: #F5C842;
+    }
+    body.cursor-click #cursor-dot {
+      transform: translate(-50%, -50%) scale(2.2);
+      background: #FF5C8A;
+    }
+    body.cursor-click #cursor-ring {
+      width: 24px; height: 24px;
+      border-color: #FF5C8A;
+    }
+
+    /* ══ PLAYFUL HOVER EFFECTS ══ */
+    .nav-links a {
+      position: relative;
+      display: inline-block;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: #F5C842;
+      border-radius: 2px;
+      transition: width 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--color-text) !important; transform: translateY(-1px); display: inline-block; }
+
+    /* Tag wiggle */
+    .hero-tags .tag:hover {
+      animation: wiggle 0.35s ease;
+    }
+    @keyframes wiggle {
+      0%   { transform: rotate(0deg); }
+      25%  { transform: rotate(-4deg) translateY(-3px); }
+      50%  { transform: rotate(4deg) translateY(-4px); }
+      75%  { transform: rotate(-2deg) translateY(-2px); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Project card playful bounce */
+    .project-card {
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s, border-color 0.2s !important;
+    }
+    .project-card:hover {
+      transform: translateY(-8px) rotate(0.8deg) !important;
+      box-shadow: 0 20px 48px rgba(31,61,224,0.14) !important;
+    }
+
+    /* Exp item hover line pulse */
+    .exp-item {
+      transition: background 0.2s, padding-left 0.2s;
+    }
+    .exp-item:hover { padding-left: 24px !important; }
+
+    /* Button bounce */
+    .btn, .btn-small, .upload-btn, .media-tab {
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s !important;
+    }
+    .btn:hover, .btn-small:hover, .upload-btn:hover {
+      transform: translateY(-3px) scale(1.04) !important;
+    }
+    .btn:active, .btn-small:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* Section label pop */
+    .section-label {
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .section-label:hover {
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: 0 4px 16px rgba(31,61,224,0.18);
+    }
+
+    /* Social link bounce */
+    .social-link {
+      transition: background 0.15s, transform 0.2s cubic-bezier(0.34,1.56,0.64,1), border-color 0.15s !important;
+    }
+    .social-link:hover { transform: translateX(6px) scale(1.03) !important; }
+
+    /* Skill li hover */
+    .skill-group li {
+      transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), color 0.18s;
+    }
+    .skill-group li:hover {
+      transform: translateX(6px);
+      color: #1F3DE0 !important;
+    }
+
+    /* Nav name bounce */
+    .nav-name {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .nav-name:hover { transform: scale(1.08) rotate(-2deg); }
+    /* ══ DESIGN GALLERY ══ */
+    .design-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .design-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--color-border);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .design-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 32px rgba(31,61,224,0.15);
+      z-index: 2;
+    }
+    .design-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .design-item:hover img { transform: scale(1.05); }
+    .design-empty {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0.25;
+      color: var(--color-muted);
+    }
+    .design-item .design-del {
+      position: absolute; top: 6px; right: 6px;
+      background: rgba(0,0,0,0.55); color: white;
+      border: none; border-radius: 50%;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 14px; line-height: 1;
+      opacity: 0; transition: opacity 0.2s;
+      z-index: 3;
+    }
+    .design-item:hover .design-del { opacity: 1; }
+
+    /* Overlay label on hover */
+    .design-item .design-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(31,61,224,0.55) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.25s;
+      display: flex; align-items: flex-end; padding: 12px;
+    }
+    .design-item:hover .design-overlay { opacity: 1; }
+    .design-overlay span {
+      font-size: 11px; font-weight: 600;
+      color: white; letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .design-add {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px dashed var(--color-border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      cursor: pointer; font-size: 11px; font-weight: 500;
+      color: var(--color-muted); gap: 6px;
+      transition: border-color 0.2s, color 0.2s, transform 0.18s;
+    }
+    .design-add:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: scale(1.03);
+    }
+    .design-caption {
+      font-size: 12px; color: var(--color-muted);
+      text-align: center; margin-top: 16px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 600px) {
+      .design-gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <div class="bg-blob blob-blue"  aria-hidden="true"></div>
+  <div class="bg-blob blob-yellow" aria-hidden="true"></div>
+  <div class="bg-blob blob-pink"  aria-hidden="true"></div>
+  <div class="bg-dotgrid"         aria-hidden="true"></div>
+  <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
+
+  <!-- SOCIAL DOCK -->
+  <div class="social-panel" id="socialPanel">
+    <h4>Find me on</h4>
+    <a href="https://www.instagram.com/hendruuv/?hl=en" target="_blank" class="social-link ig">
+      <div class="social-icon">📸</div>
+      <div><div class="social-name">Instagram</div><div class="social-handle">@hendruuv</div></div>
+    </a>
+    <a href="https://www.tiktok.com/@hendruuv" target="_blank" class="social-link tt">
+      <div class="social-icon">🎵</div>
+      <div><div class="social-name">TikTok</div><div class="social-handle">@hendruuv</div></div>
+    </a>
+    <a href="https://www.linkedin.com/in/hendrakurniawan021197/" target="_blank" class="social-link li">
+      <div class="social-icon">💼</div>
+      <div><div class="social-name">LinkedIn</div><div class="social-handle">Hendra Kurniawan</div></div>
+    </a>
+  </div>
+  <div class="social-dock-trigger" id="socialTrigger">
+    <div class="social-tab" id="socialTab">SOCIAL</div>
+  </div>
+
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-ticker" aria-hidden="true"></div>
+
+
+
+  <!-- SOCIAL POPUP MODAL -->
+  <div class="social-popup-overlay" id="socialPopupOverlay" onclick="if(event.target===this)closeSocialPopup()">
+    <div class="social-popup">
+      <button class="social-popup-close" onclick="closeSocialPopup()">×</button>
+      <h3>Find me on</h3>
+      <a href="https://www.instagram.com/hendruuv/?hl=en" target="_blank" class="social-link ig">
+        <div class="social-icon">📸</div>
+        <div><div class="social-name">Instagram</div><div class="social-handle">@hendruuv</div></div>
+      </a>
+      <a href="https://www.tiktok.com/@hendruuv" target="_blank" class="social-link tt">
+        <div class="social-icon">🎵</div>
+        <div><div class="social-name">TikTok</div><div class="social-handle">@hendruuv</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/hendrakurniawan021197/" target="_blank" class="social-link li">
+        <div class="social-icon">💼</div>
+        <div><div class="social-name">LinkedIn</div><div class="social-handle">Hendra Kurniawan</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <button class="lightbox-nav prev" onclick="lightboxNav(-1)">‹</button>
+    <img id="lightbox-img" src="" alt="">
+    <button class="lightbox-nav next" onclick="lightboxNav(1)">›</button>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-name">Hendra Personal Portofolio</a>
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="container">
+    <section class="hero">
+      <!-- EDIT: ganti teks sesuai kebutuhanmu -->
+      <p class="hero-eyebrow">Creative Media — Depok, Jawa Barat</p>
+      <h1>Versatile creative<br>with a <em>media mindset.</em></h1>
+      <p class="hero-bio">
+        A versatile Creative Media professional with a Communication Studies background and a passion for bringing fresh ideas to life. I have hands-on experience across social media marketing, content production, digital campaigns, and live broadcast events. Adaptable and multi-skilled, I can easily pivot from scripting and visual directing to coordinating creative projects. Ready to bring reliable media expertise and positive energy to support your team.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Social Media Marketing</span>
+        <span class="tag">Content Production</span>
+        <span class="tag">Digital Campaigns</span>
+        <span class="tag">Live Broadcast</span>
+        <span class="tag">Scriptwriting</span>
+        <span class="tag">Visual Directing</span>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span class="word">Social Media</span><span class="dot">✦</span>
+      <span class="word">Content Production</span><span class="dot">✦</span>
+      <span class="word">Live Broadcast</span><span class="dot">✦</span>
+      <span class="word">Digital Campaigns</span><span class="dot">✦</span>
+      <span class="word">Creative Strategy</span><span class="dot">✦</span>
+      <span class="word">Video Editing</span><span class="dot">✦</span>
+      <span class="word">Visual Directing</span><span class="dot">✦</span>
+      <span class="word">Scriptwriting</span><span class="dot">✦</span>
+      <span class="word">Social Media</span><span class="dot">✦</span>
+      <span class="word">Content Production</span><span class="dot">✦</span>
+      <span class="word">Live Broadcast</span><span class="dot">✦</span>
+      <span class="word">Digital Campaigns</span><span class="dot">✦</span>
+      <span class="word">Creative Strategy</span><span class="dot">✦</span>
+      <span class="word">Video Editing</span><span class="dot">✦</span>
+      <span class="word">Visual Directing</span><span class="dot">✦</span>
+      <span class="word">Scriptwriting</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="container" id="experience">
+    <section>
+      <p class="section-label">Work Experience</p>
+      <div class="exp-list">
+
+        <!-- ================================================================
+          PENGALAMAN 3
+        ================================================================ -->
+        <div class="exp-item fade-in">
+          <div class="exp-meta">
+            <p class="exp-period">Dec 2019 — Jun 2021</p>
+            <p class="exp-company">Cornellia & Co. Marketing Agency</p>
+          </div>
+          <div class="exp-content">
+            <h3>Creative Assistant</h3>
+            <ul class="exp-bullets">
+              <li>Crafted creative strategies by listening to client needs and aligning them with their business goals.</li>
+              <li>Successfully handled campaigns for 3 different clients, focusing on personal branding and boosting local MSME (UMKM) awareness.</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">Creative Strategy</span>
+              <span class="exp-tag">Personal Branding</span>
+              <span class="exp-tag">UMKM Campaigns</span>
+              <span class="exp-tag">Client Management</span>
+            </div>
+            <div class="exp-media">
+              <div class="media-tabs">
+                <button class="media-tab" onclick="switchTab(this,'photos')">Photos</button>
+                <button class="media-tab active" onclick="switchTab(this,'videos')">Videos</button>
+              </div>
+              <div class="tab-content" data-tab="photos">
+                <div class="photo-grid" id="photos-exp3">
+                  <div class="photo-item"><img src="images/img_001.jpg" alt="Product Photography - Sandals" style="width:100%;height:100%;object-fit:cover;" onclick="openLightbox(this.closest('.photo-item'))"><button class="photo-del" onclick="delPhoto(this)">×</button></div>
+                  <div class="photo-item"><img src="images/img_002.jpg" alt="Product Photography - Bag" style="width:100%;height:100%;object-fit:cover;" onclick="openLightbox(this.closest('.photo-item'))"><button class="photo-del" onclick="delPhoto(this)">×</button></div>
+                  <div class="photo-item"><img src="images/img_003.jpg" alt="Event Documentation" style="width:100%;height:100%;object-fit:cover;" onclick="openLightbox(this.closest('.photo-item'))"><button class="photo-del" onclick="delPhoto(this)">×</button></div>
+                  <div class="photo-add" style="display:none" onclick="triggerUpload('photos-exp3')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Photo
+                  </div>
+                </div>
+                <input type="file" class="upload-input" accept="image/*" multiple onchange="handlePhotoUpload(this,'photos-exp3')">
+              </div>
+              <div class="tab-content active" data-tab="videos">
+                <div class="video-list" id="videos-exp3">
+                  <div class="video-item">
+                    <div class="video-local-wrapper"><video controls src="videos/vid_001.mp4"></video></div>
+                    <p class="video-label">Rana &amp; Bagas</p>
+                    <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+                  </div>
+                  <div class="video-item">
+                    <div class="video-local-wrapper"><video controls src="videos/vid_002.mp4"></video></div>
+                    <p class="video-label">Vidi Virtual Wedding</p>
+                    <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+                  </div>
+                </div>
+                <div class="video-add-form">
+                  <p>Paste a YouTube or TikTok link, or upload directly:</p>
+                  <div class="video-input-row">
+                    <input type="text" class="video-url-input" placeholder="https://youtube.com/watch?v=...">
+                    <button class="btn-small" onclick="addVideoFromURL(this,'videos-exp3')">Add</button>
+                  </div>
+                  <div class="video-or">— or —</div>
+                  <div style="text-align:center">
+                    <button class="upload-btn" onclick="this.nextElementSibling.click()">Upload Video File</button>
+                    <input type="file" class="upload-input" accept="video/*" onchange="handleVideoUpload(this,'videos-exp3')">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+          PENGALAMAN 2
+        ================================================================ -->
+        <div class="exp-item fade-in">
+          <div class="exp-meta">
+            <p class="exp-period">Aug 2021 — Oct 2022</p>
+            <p class="exp-company">Anomali Beanbag</p>
+          </div>
+          <div class="exp-content">
+            <h3>Content Creator</h3>
+            <ul class="exp-bullets">
+              <li>Created engaging, brand-aligned content that genuinely connects with the target audience.</li>
+              <li>Produced a wide variety of daily visual assets, ranging from graphics to social media videos.</li>
+              <li>Consistently hit production goals by delivering 30 Instagram posts and 15 video contents every month.</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">Content Creation</span>
+              <span class="exp-tag">Visual Assets</span>
+              <span class="exp-tag">Instagram</span>
+              <span class="exp-tag">Social Media Video</span>
+            </div>
+            <div class="exp-media">
+              <div class="media-tabs">
+                <button class="media-tab active" onclick="switchTab(this,'photos')">Photos & Design</button>
+                <button class="media-tab" onclick="switchTab(this,'videos')">Videos</button>
+              </div>
+              <div class="tab-content active" data-tab="photos">
+                <div class="photo-grid" id="photos-exp2">
+                  <div class="photo-item">
+                    <img src="images/img_004.png" alt="Content creator photo">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-item">
+                    <img src="images/img_005.png" alt="Content creator photo">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-item">
+                    <img src="images/img_006.jpg" alt="Content creator photo">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-item">
+                    <img src="images/img_007.jpg" alt="Content creator photo">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-add" onclick="triggerUpload('photos-exp2')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Photo
+                  </div>
+                </div>
+                <input type="file" class="upload-input" accept="image/*" multiple onchange="handlePhotoUpload(this,'photos-exp2')">
+              </div>
+              <div class="tab-content" data-tab="videos">
+                <div class="video-list" id="videos-exp2">
+        <div class="video-item">
+          <div class="video-local-wrapper">
+            <video controls preload="metadata" src="videos/vid_003.mp4"></video>
+          </div>
+          <p class="video-label">Anomali.mp4</p>
+          <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+        </div>
+        <div class="video-item">
+          <div class="video-local-wrapper">
+            <video controls preload="metadata" src="videos/vid_004.mp4"></video>
+          </div>
+          <p class="video-label">Anomali (10).mp4</p>
+          <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+        </div>
+        <div class="video-item">
+          <div class="video-local-wrapper">
+            <video controls preload="metadata" src="videos/vid_005.mp4"></video>
+          </div>
+          <p class="video-label">Anomali (13).mp4</p>
+          <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+        </div>
+                </div>
+                <div class="video-add-form">
+                  <p>Paste a YouTube or TikTok link, or upload directly:</p>
+                  <div class="video-input-row">
+                    <input type="text" class="video-url-input" placeholder="https://youtube.com/watch?v=...">
+                    <button class="btn-small" onclick="addVideoFromURL(this,'videos-exp2')">Add</button>
+                  </div>
+                  <div class="video-or">— or —</div>
+                  <div style="text-align:center">
+                    <button class="upload-btn" onclick="this.nextElementSibling.click()">Upload Video File</button>
+                    <input type="file" class="upload-input" accept="video/*" onchange="handleVideoUpload(this,'videos-exp2')">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+          PENGALAMAN 1
+          EDIT: ganti teks, tambah foto di photo-grid, embed video di video-list
+        ================================================================ -->
+        <div class="exp-item fade-in">
+          <div class="exp-meta">
+            <p class="exp-period">Mar 2023 — Nov 2024</p>
+            <p class="exp-company">PT. Ganesha Abaditama</p>
+          </div>
+          <div class="exp-content">
+            <h3>Digital & Asst. SPV Marketing</h3>
+            <p>
+              Planned and executed digital marketing strategies to help achieve company targets. Led cross-platform content creation, managing website articles, Instagram feeds, and short-form videos (Reels & TikTok). Pioneered the company's live selling channel on TikTok and Shopee, driving direct online sales. Handled end-to-end exhibition workflows, from sourcing the events to on-site execution.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">Digital Marketing</span>
+              <span class="exp-tag">TikTok Live Selling</span>
+              <span class="exp-tag">Reels & Short-form Video</span>
+              <span class="exp-tag">Exhibition</span>
+            </div>
+
+            <!-- MEDIA: Photos & Videos -->
+            <div class="exp-media">
+              <div class="media-tabs">
+                <button class="media-tab active" onclick="switchTab(this,'photos')">Design</button>
+                <button class="media-tab" onclick="switchTab(this,'videos')">Videos</button>
+              </div>
+
+              <!-- TAB FOTO -->
+              <div class="tab-content active" data-tab="photos">
+                <div class="photo-grid" id="photos-exp1">
+                  <div class="photo-item">
+                    <img src="images/img_008.png" alt="Feeds_Ganesha_Abaditama.png">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-item">
+                    <img src="images/img_009.png" alt="Feeds_Mitra_Samba.png">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-item">
+                    <img src="images/img_010.jpg" alt="MAUMAS_1.JPG">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-item">
+                    <img src="images/img_011.jpg" alt="TAMBAH_1.JPG">
+                    <button class="photo-del" onclick="this.closest('.photo-item').remove()">×</button>
+                  </div>
+                  <div class="photo-add" onclick="triggerUpload('photos-exp1')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Photo
+                  </div>
+                </div>
+                <input type="file" class="upload-input" accept="image/*" multiple onchange="handlePhotoUpload(this,'photos-exp1')">
+              </div>
+
+              <!-- TAB VIDEO -->
+              <div class="tab-content" data-tab="videos">
+                <div class="video-list" id="videos-exp1">
+                  <div class="video-item">
+                    <div class="video-local-wrapper">
+                      <video controls preload="metadata" src="videos/vid_006.mp4"></video>
+                    </div>
+                    <p class="video-label">BAKEDS_1.mp4</p>
+                    <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+                  </div>
+                  <div class="video-item">
+                    <div class="video-local-wrapper">
+                      <video controls preload="metadata" src="videos/vid_007.mp4"></video>
+                    </div>
+                    <p class="video-label">SIAPAY_1.mp4</p>
+                    <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+                  </div>
+                  <div class="video-item">
+                    <div class="video-local-wrapper">
+                      <video controls preload="metadata" src="videos/vid_008.mp4"></video>
+                    </div>
+                    <p class="video-label">Tei_2023.mp4</p>
+                    <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+                  </div>
+                </div>
+                <div class="video-add-form">
+                  <p>Paste a YouTube or TikTok link, or upload directly:</p>
+                  <div class="video-input-row">
+                    <input type="text" class="video-url-input" placeholder="https://youtube.com/watch?v=...">
+                    <button class="btn-small" onclick="addVideoFromURL(this,'videos-exp1')">Add</button>
+                  </div>
+                  <div class="video-or">— or —</div>
+                  <div style="text-align:center">
+                    <button class="upload-btn" onclick="this.nextElementSibling.click()">Upload Video File</button>
+                    <input type="file" class="upload-input" accept="video/*" onchange="handleVideoUpload(this,'videos-exp1')">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- END MEDIA -->
+          </div>
+        </div>
+
+        <!-- ================================================================
+          PENGALAMAN 4
+        ================================================================ -->
+        <div class="exp-item fade-in">
+          <div class="exp-meta">
+            <p class="exp-period">2024 — Present</p>
+            <p class="exp-company">Freelance</p>
+          </div>
+          <div class="exp-content">
+            <h3>Freelance & Event</h3>
+            <ul class="exp-bullets">
+              <li>Creative Team — Stand Up Comedy Indonesia Season 11 &amp; 12, Kompas TV (Oct 2024 – May 2026)</li>
+              <li>Creative Broadcast — Delta Force Invitational Warfare, Mineski International (Dec 2025)</li>
+              <li>Video Editor — PLN Indonesia, Limestones Agency (Dec 2025 – Jun 2026)</li>
+              <li>Production Officer — Voice of Papua, Kompas TV (Jun 2026)</li>
+            </ul>
+            <div class="exp-tags">
+              <span class="exp-tag">TV Production</span>
+              <span class="exp-tag">Creative Team</span>
+              <span class="exp-tag">Video Editing</span>
+              <span class="exp-tag">Live Broadcast</span>
+            </div>
+            <div class="exp-media">
+              <div class="media-tabs">
+                <button class="media-tab active" onclick="switchTab(this,'photos')">Photos</button>
+                <button class="media-tab" onclick="switchTab(this,'videos')">Videos</button>
+              </div>
+              <div class="tab-content active" data-tab="photos">
+                <div class="photo-grid" id="photos-exp4">
+                  <div class="photo-item" onclick="openLightbox(this)"><img src="images/img_012.jpg" alt="photo" loading="lazy"><button class="photo-del" onclick="event.stopPropagation();this.closest('.photo-item').remove()">×</button></div><div class="photo-item" onclick="openLightbox(this)"><img src="images/img_013.jpg" alt="photo" loading="lazy"><button class="photo-del" onclick="event.stopPropagation();this.closest('.photo-item').remove()">×</button></div><div class="photo-item" onclick="openLightbox(this)"><img src="images/img_014.jpg" alt="photo" loading="lazy"><button class="photo-del" onclick="event.stopPropagation();this.closest('.photo-item').remove()">×</button></div>
+                  <div class="photo-add" onclick="triggerUpload('photos-exp4')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Photo
+                  </div>
+                </div>
+                <input type="file" class="upload-input" accept="image/*" multiple onchange="handlePhotoUpload(this,'photos-exp4')">
+              </div>
+              <div class="tab-content" data-tab="videos">
+                <div class="video-list" id="videos-exp4">
+<div class="video-item">
+        <div class="video-local-wrapper"><video controls preload="metadata" src="videos/vid_009.mp4"></video></div>
+        <p class="video-label">Ketika akses terputus dan medan ekstrem menghadang — menyalakan kembali Takengon</p>
+        <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+      </div>
+<div class="video-item">
+        <div class="video-local-wrapper"><video controls preload="metadata" src="videos/vid_010.mp4"></video></div>
+        <p class="video-label">Satu bulan pasca banjir bandang — sistem kelistrikan sudah menyala</p>
+        <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>
+      </div>
+</div>
+                <div class="video-add-form">
+                  <p>Paste a YouTube or TikTok link, or upload directly:</p>
+                  <div class="video-input-row">
+                    <input type="text" class="video-url-input" placeholder="https://youtube.com/watch?v=...">
+                    <button class="btn-small" onclick="addVideoFromURL(this,'videos-exp4')">Add</button>
+                  </div>
+                  <div class="video-or">— or —</div>
+                  <div style="text-align:center">
+                    <button class="upload-btn" onclick="this.nextElementSibling.click()">Upload Video File</button>
+                    <input type="file" class="upload-input" accept="video/*" onchange="handleVideoUpload(this,'videos-exp4')">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PROJECTS -->
+
+
+  <hr class="divider">
+
+  <!-- SKILLS -->
+  <div class="container" id="skills">
+    <section>
+      <p class="section-label">Skills</p>
+      <div class="skills-grid">
+        <div class="skill-group fade-in">
+          <h4>Design &amp; Visual</h4>
+          <ul>
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
+            <li>Canva Pro</li>
+            <li>Layout &amp; Composition</li>
+          </ul>
+        </div>
+        <div class="skill-group fade-in">
+          <h4>Photo &amp; Video</h4>
+          <ul>
+            <li>Product &amp; Portrait Photography</li>
+            <li>Adobe Premiere Pro</li>
+            <li>CapCut</li>
+            <li>Color Grading</li>
+            <li>Short-form Video (TikTok / Reels)</li>
+          </ul>
+        </div>
+        <div class="skill-group fade-in">
+          <h4>Digital Marketing</h4>
+          <ul>
+            <li>Social Media Strategy</li>
+            <li>Content Planning &amp; Calendar</li>
+            <li>Copywriting (IG, TikTok, Shopee)</li>
+            <li>Analytics & Insight</li>
+          </ul>
+        </div>
+        <div class="skill-group fade-in">
+          <h4>Event &amp; Production</h4>
+          <ul>
+            <li>Event Documentation</li>
+            <li>Production Coordination</li>
+            <li>Brand Activation</li>
+            <li>Rundown & Briefing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CONTACT -->
+  <div class="container" id="contact">
+    <section>
+      <div class="contact-block fade-in">
+        <h2>Let's work together!</h2>
+        <p>Open for freelance projects, content collaborations,<br>or just a quick creative chat — feel free to reach out.</p>
+        <div class="contact-links">
+          <a href="mailto:email@kamu.com" class="btn btn-primary">Send Email</a>
+          <button onclick="openSocialPopup()" class="btn btn-ghost" style="cursor:pointer;font-family:var(--font-body);">Find me on Social ↗</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="container">
+    <footer>
+      <span>© 2025 Hendra Kurniawan. All rights reserved.</span>
+      <span>Depok, Jawa Barat</span>
+    </footer>
+  </div>
+
+  <script>
+
+    
+
+    // BACKGROUND STARS — sangat subtle
+    (function(){
+      const wrap = document.getElementById('bg-stars');
+      if (!wrap) return;
+      const colors = ['rgba(31,61,224,0.25)','rgba(245,200,66,0.2)'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'star';
+        const size = 3 + Math.random() * 4;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.cssText = `
+          left:${Math.random()*100}%; top:${Math.random()*100}%;
+          width:${size}px; height:${size}px;
+          background:${color}; border-radius:50%;
+          animation-duration:${4+Math.random()*6}s;
+          animation-delay:${Math.random()*-8}s;
+        `;
+        wrap.appendChild(el);
+      }
+    })();
+
+    // SOCIAL DOCK TOGGLE
+    (function(){
+      const panel  = document.getElementById('socialPanel');
+      const trigger= document.getElementById('socialTrigger');
+      const tab    = document.getElementById('socialTab');
+      if (!panel || !trigger) return;
+      let open = false;
+      function toggle(e) {
+        e.stopPropagation();
+        open = !open;
+        panel.classList.toggle('open', open);
+        tab.textContent = open ? '✕' : 'SOCIAL';
+        tab.style.writingMode = open ? 'horizontal-tb' : 'vertical-rl';
+        tab.style.padding = open ? '10px 12px' : '10px 6px';
+      }
+      trigger.addEventListener('click', toggle);
+      document.addEventListener('click', function(e){
+        if (open && !panel.contains(e.target) && !trigger.contains(e.target)) {
+          open = false;
+          panel.classList.remove('open');
+          tab.textContent = 'SOCIAL';
+          tab.style.writingMode = 'vertical-rl';
+          tab.style.padding = '10px 6px';
+        }
+      });
+    })();
+
+    // FADE IN
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // TAB SWITCH
+    function switchTab(tabBtn, tabName) {
+      const panel = tabBtn.closest('.exp-media');
+      panel.querySelectorAll('.media-tab').forEach(t => t.classList.remove('active'));
+      panel.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      tabBtn.classList.add('active');
+      panel.querySelector(`.tab-content[data-tab="${tabName}"]`).classList.add('active');
+    }
+
+    // PHOTO UPLOAD (experience)
+    function triggerUpload(gridId) {
+      const grid = document.getElementById(gridId);
+      const input = grid.closest('.tab-content').querySelector('.upload-input');
+      input.click();
+    }
+
+    const MAX_PHOTOS = 3;
+    const MAX_VIDEOS = 2;
+
+    function handlePhotoUpload(input, gridId) {
+      const grid = document.getElementById(gridId);
+      const addBtn = grid.querySelector('.photo-add');
+      Array.from(input.files).forEach(file => {
+        // Count real photos (non-placeholder)
+        const realPhotos = grid.querySelectorAll('.photo-item:not([data-placeholder])').length;
+        if (realPhotos >= MAX_PHOTOS) {
+          alert(`Maksimal ${MAX_PHOTOS} foto per experience.`); return;
+        }
+        const url = URL.createObjectURL(file);
+        // Replace first placeholder if exists
+        const placeholder = grid.querySelector('.photo-item[data-placeholder]');
+        if (placeholder) {
+          placeholder.removeAttribute('data-placeholder');
+          placeholder.style.background = '';
+          placeholder.style.cursor = '';
+          placeholder.innerHTML = `<img src="${url}" alt="${file.name}" style="width:100%;height:100%;object-fit:cover;"><button class="photo-del" onclick="delPhoto(this)">×</button>`;
+          placeholder.querySelector('img').onclick = () => openLightbox(placeholder);
+        } else {
+          const div = document.createElement('div');
+          div.className = 'photo-item';
+          div.innerHTML = `<img src="${url}" alt="${file.name}"><button class="photo-del" onclick="delPhoto(this)">×</button>`;
+          div.querySelector('img').onclick = () => openLightbox(div);
+          grid.insertBefore(div, addBtn);
+        }
+        // Hide add button if max reached
+        if (grid.querySelectorAll('.photo-item:not([data-placeholder])').length >= MAX_PHOTOS) {
+          addBtn.style.display = 'none';
+        }
+      });
+      input.value = '';
+    }
+
+    function delPhoto(btn) {
+      const item = btn.closest('.photo-item');
+      const grid = item.closest('.photo-grid');
+      item.remove();
+      const addBtn = grid.querySelector('.photo-add');
+      if (addBtn) addBtn.style.display = '';
+    }
+
+    // LIGHTBOX
+    let currentLightboxGrid = null, currentLightboxIndex = 0;
+    function openLightbox(photoItem) {
+      const grid = photoItem.closest('.photo-grid');
+      currentLightboxGrid = grid;
+      const items = Array.from(grid.querySelectorAll('.photo-item'));
+      currentLightboxIndex = items.indexOf(photoItem);
+      document.getElementById('lightbox-img').src = photoItem.querySelector('img').src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    function lightboxNav(dir) {
+      const items = Array.from(currentLightboxGrid.querySelectorAll('.photo-item'));
+      currentLightboxIndex = (currentLightboxIndex + dir + items.length) % items.length;
+      document.getElementById('lightbox-img').src = items[currentLightboxIndex].querySelector('img').src;
+    }
+    document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') lightboxNav(-1);
+      if (e.key === 'ArrowRight') lightboxNav(1);
+    });
+
+    // VIDEO URL EMBED
+    function addVideoFromURL(btn, listId) {
+      const input = btn.previousElementSibling;
+      const url = input.value.trim();
+      if (!url) return;
+      const list = document.getElementById(listId);
+      if (list.querySelectorAll('.video-item').length >= MAX_VIDEOS) {
+        alert(`Maksimal ${MAX_VIDEOS} video per experience.`); return;
+      }
+      const embed = parseVideoURL(url);
+      if (!embed) { alert('URL not recognized. Please use a YouTube or TikTok link.'); return; }
+      const div = document.createElement('div');
+      div.className = 'video-item';
+      div.innerHTML = `
+        <div class="video-embed-wrapper">
+          <iframe src="${embed.src}" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+        </div>
+        <p class="video-label">${url}</p>
+        <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>`;
+      list.appendChild(div);
+      input.value = '';
+    }
+
+    function parseVideoURL(url) {
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (yt) return { src: `https://www.youtube.com/embed/${yt[1]}` };
+      const yts = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+      if (yts) return { src: `https://www.youtube.com/embed/${yts[1]}` };
+      const tt = url.match(/tiktok\.com\/@[\w.]+\/video\/(\d+)/);
+      if (tt) return { src: `https://www.tiktok.com/embed/v2/${tt[1]}` };
+      const vm = url.match(/vimeo\.com\/(\d+)/);
+      if (vm) return { src: `https://player.vimeo.com/video/${vm[1]}` };
+      return null;
+    }
+
+    // VIDEO FILE UPLOAD
+    function handleVideoUpload(input, listId) {
+      const file = input.files[0];
+      if (!file) return;
+      const list = document.getElementById(listId);
+      if (list.querySelectorAll('.video-item').length >= MAX_VIDEOS) {
+        alert(`Maksimal ${MAX_VIDEOS} video per experience.`); return;
+      }
+      const url = URL.createObjectURL(file);
+      const div = document.createElement('div');
+      div.className = 'video-item';
+      div.innerHTML = `
+        <div class="video-local-wrapper"><video controls src="${url}"></video></div>
+        <p class="video-label">${file.name}</p>
+        <button class="video-del" onclick="this.closest('.video-item').remove()">×</button>`;
+      list.appendChild(div);
+      input.value = '';
+    }
+
+    // DESIGN GALLERY
+    const MAX_DESIGNS = 6;
+    function handleDesignUpload(input) {
+      const gallery = document.getElementById('design-gallery');
+      const addBtn  = document.getElementById('design-add-btn');
+      Array.from(input.files).forEach(file => {
+        const real = gallery.querySelectorAll('.design-item:not([data-dplaceholder])').length;
+        if (real >= MAX_DESIGNS) { alert(`Maksimal ${MAX_DESIGNS} desain.`); return; }
+        const url = URL.createObjectURL(file);
+        const placeholder = gallery.querySelector('.design-item[data-dplaceholder]');
+        if (placeholder) {
+          placeholder.removeAttribute('data-dplaceholder');
+          placeholder.style.background = '';
+          placeholder.innerHTML = `
+            <img src="${url}" alt="${file.name}">
+            <div class="design-overlay"><span>View</span></div>
+            <button class="design-del" onclick="delDesign(this)">×</button>`;
+          placeholder.querySelector('img').onclick = () => openDesignLightbox(placeholder);
+        } else {
+          const div = document.createElement('div');
+          div.className = 'design-item';
+          div.innerHTML = `
+            <img src="${url}" alt="${file.name}">
+            <div class="design-overlay"><span>View</span></div>
+            <button class="design-del" onclick="delDesign(this)">×</button>`;
+          div.querySelector('img').onclick = () => openDesignLightbox(div);
+          gallery.insertBefore(div, addBtn);
+        }
+        if (gallery.querySelectorAll('.design-item:not([data-dplaceholder])').length >= MAX_DESIGNS) {
+          addBtn.style.display = 'none';
+        }
+      });
+      input.value = '';
+    }
+    function delDesign(btn) {
+      const item = btn.closest('.design-item');
+      const gallery = document.getElementById('design-gallery');
+      const addBtn  = document.getElementById('design-add-btn');
+      // Replace with placeholder
+      item.setAttribute('data-dplaceholder', '');
+      item.style.background = 'var(--color-border)';
+      item.innerHTML = `<div class="design-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`;
+      addBtn.style.display = '';
+    }
+    function openDesignLightbox(item) {
+      currentLightboxGrid = document.getElementById('design-gallery');
+      const items = Array.from(currentLightboxGrid.querySelectorAll('.design-item:not([data-dplaceholder])'));
+      currentLightboxIndex = items.indexOf(item);
+      document.getElementById('lightbox-img').src = item.querySelector('img').src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    // SOCIAL POPUP
+    function openSocialPopup() {
+      document.getElementById('socialPopupOverlay').classList.add('open');
+    }
+    function closeSocialPopup() {
+      document.getElementById('socialPopupOverlay').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSocialPopup();
+    });
+
+    // PROJECT THUMBNAIL UPLOAD
+    function triggerProjectThumb(el) {
+      el.nextElementSibling.click();
+    }
+    function setProjectThumb(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const emptyDiv = input.previousElementSibling;
+      const thumbDiv = document.createElement('div');
+      thumbDiv.className = 'project-thumb';
+      thumbDiv.innerHTML = `<img src="${url}" alt="Project thumbnail">`;
+      emptyDiv.replaceWith(thumbDiv);
+      input.value = '';
+    }
+    // CUSTOM CURSOR
+    (function(){
+      const dot  = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      if (!dot || !ring) return;
+
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left  = mx + 'px';
+        dot.style.top   = my + 'px';
+      });
+
+      // Ring follows with smooth lag
+      function animateRing() {
+        rx += (mx - rx) * 0.14;
+        ry += (my - ry) * 0.14;
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Hover state on interactive elements
+      const hoverTargets = 'a, button, .tag, .project-card, .exp-tag, .skill-group li, .section-label, .media-tab, .photo-add, .nav-name';
+      document.addEventListener('mouseover', e => {
+        if (e.target.closest(hoverTargets)) document.body.classList.add('cursor-hover');
+      });
+      document.addEventListener('mouseout', e => {
+        if (e.target.closest(hoverTargets)) document.body.classList.remove('cursor-hover');
+      });
+
+      // Click state
+      document.addEventListener('mousedown', () => document.body.classList.add('cursor-click'));
+      document.addEventListener('mouseup',   () => document.body.classList.remove('cursor-click'));
+
+      // Hide when leaving window
+      document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+      document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '1'; });
+    })();
+
+  </script>
+
+</body>
+</html>
